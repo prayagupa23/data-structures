@@ -13,26 +13,26 @@ struct Node *newNode(int value){
     struct Node *newNode = malloc(sizeof(struct Node));
     newNode->data=value;
     newNode->next=NULL;
-    return newNode;
 }
 
 void insertAtBeginning(int value){
     struct Node *n = newNode(value);
-    n->next=NULL;
+    n->next = head;
     head = n;
 }
 
 void insertAtEnd(int value){
     struct Node *n = newNode(value);
+    n->next = NULL;
     if(head == NULL){
-        head=n;
+        head = n;
         return;
     }
     struct Node *temp = head;
     while(temp->next != NULL){
         temp = temp->next;
     }
-    temp->next=n;
+    temp->next = n;
 }
 
 void insertAtValue(int value, int pos){
@@ -42,22 +42,23 @@ void insertAtValue(int value, int pos){
         return;
     }
     if(head == NULL){
-        head=n;
+        head = n;
         return;
     }
     struct Node *temp = head;
-    for(int i=1;i<pos-1;i++){
+    int i;
+    for(i=1;i<pos-1;i++){
         temp = temp->next;
     }
-    n->next=temp->next;
-    temp->next=n;
+    n->next = temp->next;
+    temp->next = n;   
 }
 
 void deleteVal(int value){
     struct Node *temp = head;
     struct Node *prev = NULL;
     if(head == NULL){
-        printf("Linked List is empty.");
+        printf("Linked List is empty");
         return;
     }
     while(temp != NULL && temp->data != value){
@@ -65,14 +66,11 @@ void deleteVal(int value){
         temp = temp->next;
     }
     if(temp == NULL){
-        printf("Value does not exist");
+        printf("Value not found");
         return;
     }
     if(prev == NULL){
         head = temp->next;
-    }
-    else{
-        prev->next = temp->next;
     }
     free(temp);
 }
@@ -80,26 +78,26 @@ void deleteVal(int value){
 void searchValue(int value){
     struct Node *temp = head;
     int pos = 1;
-    while(temp != NULL){
+    while(1){
         if(temp->data == value){
-            printf("Found at position %d", pos);
+            printf("Value found at position %d", pos);
             return;
         }
         temp = temp->next;
         pos++;
     }
-    printf("Value not found");
+    printf("Value not found.");
 }
 
 void display(){
     struct Node *temp = head;
-    if(temp == NULL){
+    if(head == NULL){
         printf("List is empty");
         return;
     }
     while(temp != NULL){
-        printf("%d\t",temp->data);
-        temp=temp->next;
+        printf("%d -> ",temp->data);
+        temp = temp->next;
     }
     printf("NULL\n");
 }
