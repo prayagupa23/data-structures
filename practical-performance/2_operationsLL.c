@@ -113,7 +113,8 @@ int count(struct Node *head){
 int main(){
     int choice,n,val;
     while(1){
-        printf("1.Create L1\n2.Create L2\n3.Copy L1 to L3\n4.Concatenate L1+L2\n5.Split L1\n6.Reverse L1\n7.Count L1\n8.Display L1\n9.Exit");
+        printf("1.Create L1\n2.Create L2\n3.Copy L1 to L3\n4.Concatenate L1+L2\n5.Split L1\n6.Reverse L1\n7.Count L1\n8.Display L1\n9.Exit\n\n");
+        printf("Enter a choice: ");
         scanf("%d",&choice);
         switch(choice){
             case 1:
@@ -146,13 +147,14 @@ int main(){
                 printf("Enter position to split list: ");
                 scanf("%d", &val);
                 L3 = split(L1,val);
-                printf("L1 is splitted at position 3");
+                printf("L1 is splitted at position 3\n");
                 break;
             case 6:
                 L1 = reverse(L1);
-                printf("Linked List L1 is reversed");
+                printf("Linked List L1 is reversed\n");
                 break;
             case 7:
+                printf("L1 contains %d nodes\n",count(L1));
                 break;
             case 8:
                 display(&L1);
