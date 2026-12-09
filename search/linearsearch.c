@@ -1,12 +1,13 @@
 //Linear Search
 #include <stdio.h>
 int main(){
-    int a[5]={12,7,25,9,18};
-    int pos=-1;
-    int key=25;
-    for(int i=0;i<5;i++){
+    int a[5] = {12,7,25,9,30};
+    int pos = -1;
+    int key = 25;
+    int i;
+    for(i=0;i<5;i++){
         if(a[i] == key){
-            pos=i;
+            pos = i;
             break;
         }
     }
@@ -14,6 +15,6 @@ int main(){
         printf("Key not found");
     }
     else{
-        printf("Key found at index: %d", pos);
+        printf("Key found at position %d",pos);
     }
 }
