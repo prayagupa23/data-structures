@@ -27,6 +27,41 @@ struct Node *insert(struct Node *root, int value){
     }
     return root;
 }
+struct Node *minNode(struct Node *root){
+    while(root->left != NULL){
+        root = root->left;
+    }
+    return root;
+}
+
+struct Node *deleteNode(struct Node *root, int value){
+    struct Node *temp;
+    if(root == NULL){
+        return NULL;
+    }
+    if(value < root->data){
+        root->left = insert(root->left,value);
+    }
+    else if(value > root->data){
+        root->right = insert(root->right,value);
+    }
+    else{
+        if(root->left == NULL){
+            temp = root->right;
+            free(root);
+            return temp;
+        }
+        else if(root->right == NULL){
+            temp = root->left;
+            free(root);
+            return temp;
+        }
+        temp = minNode(root->right);
+        root->data = temp->data;
+        root->right = deleteNode(root->right,temp->data);
+    }
+    return root;
+}
 
 void inorder(struct Node *root){
     if(root == NULL){
